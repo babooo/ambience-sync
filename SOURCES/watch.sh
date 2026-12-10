@@ -7,9 +7,6 @@ APPLY="/usr/libexec/ambience-sync/apply.sh"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/100000/dbus/user_bus_socket"
 export XDG_CONFIG_HOME="/home/defaultuser/.config"
 
-# does this Android support colors? (in the background; it can take a while)
-"$APPLY" --detect &
-
 "$APPLY"
 
 # settings page changes (switch or style); dconf watch prints the key path
@@ -36,8 +33,10 @@ while read -r line; do
                         rm -f /etc/systemd/system/ambience-sync-android.service
                         rm -f /usr/share/jolla-settings/entries/ambience-sync.json
                         rm -rf /usr/share/jolla-settings/pages/ambience-sync
-                        rm -f /usr/share/themes/sailfish-default/silica/z*/icons*/icon-m-ambience-sync.png
+                         -f /usr/share/themes/sailfish-default/silica/z*/icons*/icon-m-ambience-sync.png
                         rm -rf /var/lib/ambience-sync
+                        rm -f /usr/share/applications/ambience-sync.desktop
+                        rm -f /usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
                         systemctl daemon-reload
                     '
                 fi

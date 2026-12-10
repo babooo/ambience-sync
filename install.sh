@@ -20,6 +20,8 @@ if [ "$1" = "--uninstall" ]; then
     rm -f /usr/share/jolla-settings/entries/ambience-sync.json
     rm -rf /usr/share/jolla-settings/pages/ambience-sync
     rm -f /usr/share/themes/sailfish-default/silica/z*/icons*/icon-m-ambience-sync.png
+    rm -f /usr/share/applications/ambience-sync.desktop
+    rm -f /usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
     rm -rf /var/lib/ambience-sync
     systemctl daemon-reload
     exit 0
@@ -46,6 +48,10 @@ install -d /usr/share/jolla-settings/entries
 install -m 0644 ambience-sync.json /usr/share/jolla-settings/entries/ambience-sync.json
 install -d /usr/share/jolla-settings/pages/ambience-sync
 install -m 0644 ambience-sync.qml /usr/share/jolla-settings/pages/ambience-sync/ambience-sync.qml
+install -d /usr/share/applications
+install -m 0644 ambience-sync.desktop /usr/share/applications/ambience-sync.desktop
+install -d /usr/share/icons/hicolor/256x256/apps
+install -m 0644 prjct-srcs/ambience-sync-c.png /usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
 
 # theme icons: one size per scale folder, in both the normal and monochrome sets
 THEME="/usr/share/themes/sailfish-default/silica"

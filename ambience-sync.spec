@@ -4,7 +4,7 @@
 
 Name:       ambience-sync
 Summary:    Match Android's colors and dark/light theme to the Sailfish ambience
-Version:    1.1.0
+Version:    1.1.1
 Release:    1
 License:    MIT
 BuildArch:  noarch
@@ -42,6 +42,10 @@ for scale in z1.0 z1.25 z1.5 z1.5-large z1.75 z2.0 z2.5; do
         install -m 0644 icons/$scale/icon-m-ambience-sync.png %{buildroot}/usr/share/themes/sailfish-default/silica/$scale/$sub/icon-m-ambience-sync.png
     done
 done
+install -d %{buildroot}/usr/share/applications
+install -m 0644 ambience-sync.desktop %{buildroot}/usr/share/applications/ambience-sync.desktop
+install -d %{buildroot}/usr/share/icons/hicolor/256x256/apps
+install -m 0644 prjct-srcs/ambience-sync-c.png %{buildroot}/usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
 
 %files
 %defattr(-,root,root,-)
@@ -55,6 +59,8 @@ done
 %dir /usr/share/jolla-settings/pages/ambience-sync
 /usr/share/jolla-settings/pages/ambience-sync/ambience-sync.qml
 /usr/share/themes/sailfish-default/silica/z*/icons*/icon-m-ambience-sync.png
+/usr/share/applications/ambience-sync.desktop
+/usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
 
 %pre
 VER=$(rpm -qa | sed -n 's/^appsupport\([0-9][0-9]*\)-system-.*/\1/p' | sort -n | tail -n1)

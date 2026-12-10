@@ -411,6 +411,40 @@ apply_black() {
     return 0
 }
 
+# Called by on-appsupport-start.sh as soon as AppSupport starts, so Android does
+# not sit on its gray surfaces until the normal run after "boot completed".
+# While Android boots, its overlay service answers early and SystemUI registers
+# its own color overlays on top of ours at some point; so this keeps checking
+# (apply_black does nothing while everything is in order) and puts ours back at
+# once whenever they are missing or not on top. It ends a few seconds after
+# Android reports boot completed, then the normal run follows.
+early_black() {
+    [ "$PUREBLACK" = "true" ] || return 0
+    [ "$(read_conf /desktop/ambience-sync/colors_supported)" = "false" ] && return 0
+    LOOPS=0
+    FAILS=0
+    BOOTED=0
+    while [ "$LOOPS" -lt 600 ] && [ "$FAILS" -lt 90 ] && [ "$BOOTED" -lt 6 ]; do
+        LOOPS=$((LOOPS + 1))
+        if ! apply_black; then
+            # Android can't be asked yet
+            FAILS=$((FAILS + 1))
+            sleep 1
+            continue
+        fi
+        READY=$(appsupport-attach /system/bin/getprop sys.boot_completed 2>/dev/null | tr -d '\r\n ')
+        if [ "$READY" = "1" ]; then
+            BOOTED=$((BOOTED + 1))
+            sleep 1
+        fi
+    done
+}
+
+if [ "$1" = "--early" ]; then
+    early_black
+    exit 0
+fi
+
 # An ambience change only matters for the color while "Sync ambience color" is
 # on (and Monochrome off), and for the theme while "Follow light/dark theme"
 # is on. Otherwise there is nothing to update.

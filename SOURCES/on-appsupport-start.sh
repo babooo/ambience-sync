@@ -6,6 +6,11 @@
 
 APPLY="/usr/libexec/ambience-sync/apply.sh"
 
+# Pure black first: it keeps Android's own gray surfaces from showing up while
+# Android is still booting (returns a few seconds after boot completed, or at
+# once when pure black is off)
+"$APPLY" --early
+
 # give up after about a minute
 i=0
 while [ "$i" -lt 60 ]; do

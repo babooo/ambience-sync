@@ -107,14 +107,9 @@ Page {
                         }
                     }
 
-                    DetailItem {
-                        width: parent.width
-                        label: qsTr("Version")
-                        value: "1.1.0"
-                    }
 
                     Button {
-                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.horizontalCenter: parent.ter
                         text: qsTr("Open project page")
                         onClicked: Qt.openUrlExternally("https://github.com/babooo/ambience-sync")
                     }
@@ -252,15 +247,27 @@ Page {
                 onClicked: pureBlackConf.value = !pureBlackConf.value
             }
 
-            // only offered while Pure black is on
-            TextSwitch {
-                visible: pureBlackConf.value
-                text: qsTr("Black cards and surfaces")
-                description: qsTr("Also make cards, sections and other raised surfaces pure black, so everything blends into the background. They can be hard to tell apart then.")
-                automaticCheck: false
-                enabled: page.colorsSupported || pureBlackAllConf.value
-                checked: pureBlackAllConf.value
-                onClicked: pureBlackAllConf.value = !pureBlackAllConf.value
+            // only offered while Pure black is on; slides and fades in and out
+            Item {
+                width: parent.width
+                height: pureBlackConf.value ? blackAllSwitch.height : 0
+                opacity: pureBlackConf.value ? 1 : 0
+                visible: height > 0
+                clip: true
+
+                Behavior on height { NumberAnimation { duration: 250; easing.type: Easing.InOutQuad } }
+                Behavior on opacity { FadeAnimation {} }
+
+                TextSwitch {
+                    id: blackAllSwitch
+                    width: parent.width
+                    text: qsTr("Black cards and surfaces")
+                    description: qsTr("Also make cards, sections and other raised surfaces pure black, so everything blends into the background. They can be hard to tell apart then.")
+                    automaticCheck: false
+                    enabled: page.colorsSupported || pureBlackAllConf.value
+                    checked: pureBlackAllConf.value
+                    onClicked: pureBlackAllConf.value = !pureBlackAllConf.value
+                }
             }
 
             SectionHeader {
