@@ -6,7 +6,7 @@ on:
 
 permissions:
   contents: write        # create the release
-  id-token: write        # eeded for signing
+  id-token: write        # needed for signing
   attestations: write    # store the attestation
 
 jobs:
@@ -22,7 +22,8 @@ jobs:
         run: |
           VERSION=$(awk '/^Version:/{print $2; exit}' ambience-sync.spec)
           mkdir -p ~/rpmbuild/SOURCES ~/rpmbuild/SPECS
-          tar czf ~/rpmbuild/SOURCES/ambience-sync-$VERSION.tar.gz *
+          # the tarball holds the contents of SOURCES/, without a top-level folder
+          tar czf ~/rpmbuild/SOURCES/ambience-sync-$VERSION.tar.gz -C SOURCES .
           cp ambience-sync.spec ~/rpmbuild/SPECS/
           rpmbuild -bb ~/rpmbuild/SPECS/ambience-sync.spec
           mkdir dist

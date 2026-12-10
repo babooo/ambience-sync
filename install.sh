@@ -51,7 +51,7 @@ install -m 0644 ambience-sync.qml /usr/share/jolla-settings/pages/ambience-sync/
 install -d /usr/share/applications
 install -m 0644 ambience-sync.desktop /usr/share/applications/ambience-sync.desktop
 install -d /usr/share/icons/hicolor/256x256/apps
-install -m 0644 prjct-srcs/ambience-sync-c.png /usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
+install -m 0644 icons/ambience-sync-c.png /usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
 
 # theme icons: one size per scale folder, in both the normal and monochrome sets
 THEME="/usr/share/themes/sailfish-default/silica"

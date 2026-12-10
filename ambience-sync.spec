@@ -45,7 +45,7 @@ done
 install -d %{buildroot}/usr/share/applications
 install -m 0644 ambience-sync.desktop %{buildroot}/usr/share/applications/ambience-sync.desktop
 install -d %{buildroot}/usr/share/icons/hicolor/256x256/apps
-install -m 0644 prjct-srcs/ambience-sync-c.png %{buildroot}/usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
+install -m 0644 icons/ambience-sync-c.png %{buildroot}/usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
 
 %files
 %defattr(-,root,root,-)
