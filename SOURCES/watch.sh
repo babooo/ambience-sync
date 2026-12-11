@@ -36,7 +36,7 @@ while read -r line; do
                          -f /usr/share/themes/sailfish-default/silica/z*/icons*/icon-m-ambience-sync.png
                         rm -rf /var/lib/ambience-sync
                         rm -f /usr/share/applications/ambience-sync.desktop
-                        rm -f /usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
+                        rm -f /usr/share/icons/hicolor/*/apps/ambience-sync.png
                         systemctl daemon-reload
                     '
                 fi

@@ -1,8 +1,8 @@
 [Desktop Entry]
-Type=tion
+Type=Application
 Name=ambience-sync
-Comment=sync Android's primary color, font size, and dark/light mode with your  ambience
-Icon=ambience-sync-c
-Exec=/n/true
+Comment=Sync Android's primary color, font size, and dark/light mode with your ambience
+Icon=ambience-sync
+Exec=/bin/true
 NoDisplay=true
 # Access under Settings > Look and feel.

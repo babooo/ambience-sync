@@ -15,14 +15,14 @@ if [ "$1" = "--uninstall" ]; then
     systemctl disable --now ambience-sync.service || :
     /usr/libexec/ambience-sync/apply.sh --reset || :
     rm -rf /usr/libexec/ambience-sync
-    rm -f /etc/systemd/system/ambience-sync.service
+    rm -f /etc/systemd/system/ambience-sync.
     rm -f /etc/systemd/system/ambience-sync-android.service
     rm -f /usr/share/jolla-settings/entries/ambience-sync.json
     rm -rf /usr/share/jolla-settings/pages/ambience-sync
     rm -f /usr/share/themes/sailfish-default/silica/z*/icons*/icon-m-ambience-sync.png
     rm -f /usr/share/applications/ambience-sync.desktop
-    rm -f /usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
-    rm -rf /var/lib/ambience-sync
+    rm -f /usr/share/icons/hicolor/*/apps/ambience-sync.png
+    rm -rf /var/lib/bience-sync
     systemctl daemon-reload
     exit 0
 fi
@@ -50,8 +50,10 @@ install -d /usr/share/jolla-settings/pages/ambience-sync
 install -m 0644 ambience-sync.qml /usr/share/jolla-settings/pages/ambience-sync/ambience-sync.qml
 install -d /usr/share/applications
 install -m 0644 ambience-sync.desktop /usr/share/applications/ambience-sync.desktop
-install -d /usr/share/icons/hicolor/256x256/apps
-install -m 0644 icons/ambience-sync-c.png /usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
+   for size in 86x86 108x108 128x128 172x172 256x256; do
+    install -d /usr/share/icons/hicolor/$size/apps
+    install -m 0644 app-icons/$size/ambience-sync.png /usr/share/icons/hicolor/$size/apps/ambience-sync.png
+done
 
 # theme icons: one size per scale folder, in both the normal and monochrome sets
 THEME="/usr/share/themes/sailfish-default/silica"

@@ -44,8 +44,10 @@ for scale in z1.0 z1.25 z1.5 z1.5-large z1.75 z2.0 z2.5; do
 done
 install -d %{buildroot}/usr/share/applications
 install -m 0644 ambience-sync.desktop %{buildroot}/usr/share/applications/ambience-sync.desktop
-install -d %{buildroot}/usr/share/icons/hicolor/256x256/apps
-install -m 0644 icons/ambience-sync-c.png %{buildroot}/usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
+    for size in 86x86 108x108 128x128 172x172 256x256; do
+    install -d %{buildroot}/usr/share/icons/hicolor/$size/apps
+    install -m 0644 app-icons/$size/ambience-sync.png %{buildroot}/usr/share/icons/hicolor/$size/apps/ambience-sync.png
+done
 
 %files
 %defattr(-,root,root,-)
@@ -56,11 +58,11 @@ install -m 0644 icons/ambience-sync-c.png %{buildroot}/usr/share/icons/hicolor/2
 /etc/systemd/system/ambience-sync.service
 /etc/systemd/system/ambience-sync-android.service
 /usr/share/jolla-settings/entries/ambience-sync.json
-%dir /usr/share/jolla-settings/pages/ambience-sync
+%dir /usr/share/jolla-settings/pages/
 /usr/share/jolla-settings/pages/ambience-sync/ambience-sync.qml
 /usr/share/themes/sailfish-default/silica/z*/icons*/icon-m-ambience-sync.png
 /usr/share/applications/ambience-sync.desktop
-/usr/share/icons/hicolor/256x256/apps/ambience-sync-c.png
+/usr/share/icons/hicolor/*/apps/ambience-sync.png
 
 %pre
 VER=$(rpm -qa | sed -n 's/^appsupport\([0-9][0-9]*\)-system-.*/\1/p' | sort -n | tail -n1)
