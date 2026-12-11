@@ -48,15 +48,10 @@ Check [Compatibility](#compatibility) for more info.
 
 Note: Check files & RPMs names. Changes are not always reflected in this Readme file.
 
-#### From the RPM
-
-Download the latest RPM from Openrepos: https://openrepos.net/content/baboo/ambience-sync
-
-Check files and RPMs names, as they're not always reflected in this 'readme' file.
 
 #### From the RPM
 
-Download the latest RPM from [Openrepos](https://openrepos.net/content/baboo/ambience-sync).
+Download the latest RPM from [Openrepos](https://openrepos.net/content/baboo/ambience-sync), or from Releases page.
 
 The simplest way to install it: from **Storeman**.
 
