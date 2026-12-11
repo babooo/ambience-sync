@@ -4,6 +4,7 @@
 
 set -e
 cd "$(dirname "$0")"
+[ -f apply.sh ] || cd SOURCES
 
 if [ "$(id -u)" != "0" ]; then
     echo "Run this as root (devel-su)" >&2
