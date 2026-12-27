@@ -38,6 +38,11 @@
         <extracomment>About page, paragraph 3</extracomment>
         <translation>Wird eine Option ausgeschaltet oder das Add-on deinstalliert, wird Android in den vorherigen Zustand zurückversetzt. Für ein sauberes Ergebnis sollte die Deinstallation bei laufendem AppSupport erfolgen.</translation>
     </message>
+    <message id="ambience_sync-la-about_translate">
+        <source>Many translations were first drafted with AI. If you spot a mistake or want to add your language, you can help on the project page.</source>
+        <extracomment>About page, paragraph 4. Invites readers to fix or add translations; "AI" means artificial intelligence</extracomment>
+        <translation>Viele Übersetzungen wurden zunächst mit KI erstellt. Wer einen Fehler entdeckt oder seine Sprache ergänzen möchte, kann auf der Projektseite mithelfen.</translation>
+    </message>
     <message id="ambience_sync-bu-project_page">
         <source>Open project page</source>
         <extracomment>Button that opens the project web page</extracomment>
@@ -171,7 +176,7 @@
     <message id="ambience_sync-de-match_text">
         <source>Set Android's font size to match the text size chosen in Sailfish Display settings</source>
         <extracomment>Switch description. Display settings is the Sailfish settings page</extracomment>
-        <translation>Die Schriftgröße von Android an die in den Sailfish-Display-Einstellungen gewählte Textgröße anpassen</translation>
+        <translation>Die Schriftgröße von Android an die in den Anzeige-Einstellungen von Sailfish gewählte Textgröße anpassen</translation>
     </message>
 </context>
 </TS>

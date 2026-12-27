@@ -38,6 +38,11 @@
         <extracomment>About page, paragraph 3</extracomment>
         <translation>Kun asetus kytketään pois päältä tai lisäosa poistetaan, Android palautuu ennalleen. Parhaan tuloksen saa poistamalla asennuksen AppSupportin ollessa käynnissä.</translation>
     </message>
+    <message id="ambience_sync-la-about_translate">
+        <source>Many translations were first drafted with AI. If you spot a mistake or want to add your language, you can help on the project page.</source>
+        <extracomment>About page, paragraph 4. Invites readers to fix or add translations; "AI" means artificial intelligence</extracomment>
+        <translation>Monet käännökset on laadittu ensin tekoälyn avulla. Jos huomaat virheen tai haluat lisätä oman kielesi, voit auttaa projektisivulla.</translation>
+    </message>
     <message id="ambience_sync-bu-project_page">
         <source>Open project page</source>
         <extracomment>Button that opens the project web page</extracomment>

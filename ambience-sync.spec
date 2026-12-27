@@ -4,7 +4,7 @@
 
 Name:       ambience-sync
 Summary:    Match Android's colors and dark/light theme to the Sailfish ambience
-Version:    1.1.1
+Version:    1.1.2
 Release:    1
 License:    MIT
 BuildArch:  noarch

@@ -38,6 +38,11 @@
         <extracomment>About page, paragraph 3</extracomment>
         <translation>Если отключить параметр или удалить дополнение, Android вернётся к прежнему состоянию. Для наилучшего результата удаляйте дополнение при запущенном AppSupport.</translation>
     </message>
+    <message id="ambience_sync-la-about_translate">
+        <source>Many translations were first drafted with AI. If you spot a mistake or want to add your language, you can help on the project page.</source>
+        <extracomment>About page, paragraph 4. Invites readers to fix or add translations; "AI" means artificial intelligence</extracomment>
+        <translation>Многие переводы сначала были подготовлены с помощью ИИ. Если вы заметили ошибку или хотите добавить свой язык, вы можете помочь на странице проекта.</translation>
+    </message>
     <message id="ambience_sync-bu-project_page">
         <source>Open project page</source>
         <extracomment>Button that opens the project web page</extracomment>

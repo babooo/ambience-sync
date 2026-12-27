@@ -38,6 +38,11 @@
         <extracomment>About page, paragraph 3</extracomment>
         <translation>关闭某个选项或卸载后，Android 会恢复到之前的状态。为获得最佳效果，请在 AppSupport 运行时卸载。</translation>
     </message>
+    <message id="ambience_sync-la-about_translate">
+        <source>Many translations were first drafted with AI. If you spot a mistake or want to add your language, you can help on the project page.</source>
+        <extracomment>About page, paragraph 4. Invites readers to fix or add translations; "AI" means artificial intelligence</extracomment>
+        <translation>许多译文最初由 AI 生成。如果您发现错误，或想添加您的语言，可以在项目页面参与贡献。</translation>
+    </message>
     <message id="ambience_sync-bu-project_page">
         <source>Open project page</source>
         <extracomment>Button that opens the project web page</extracomment>

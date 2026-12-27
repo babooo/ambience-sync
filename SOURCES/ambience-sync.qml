@@ -108,7 +108,10 @@ Page {
                             qsTrId("ambience_sync-la-about_service"),
                             //: About page, paragraph 3
                             //% "Turning an option off, or uninstalling, restores Android to how it was before. For the cleanest result, uninstall while AppSupport is running."
-                            qsTrId("ambience_sync-la-about_restore")
+                            qsTrId("ambience_sync-la-about_restore"),
+                            //: About page, paragraph 4. Invites readers to fix or add translations; "AI" means artificial intelligence
+                            //% "Many translations were first drafted with AI. If you spot a mistake or want to add your language, you can help on the project page."
+                            qsTrId("ambience_sync-la-about_translate")
                         ]
 
                         delegate: Label {

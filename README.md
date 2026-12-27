@@ -138,5 +138,6 @@ To fix or improve a translation, edit the `<translation>` text of that string in
 Many translations here were first drafted with AI and reviewed by other AI passes, not by native speakers, so corrections are very welcome.
 
 ## Notes
-- Built & tested on JP2 *v5.2.0.18/20/22*.
-- Also tested on XA2 **v5.1.0.11*, v5.2.0.22*. 
+
+- Tested on Jolla Phone 2026 and Xperia XA2 (5.2).
+- AI involvement: this project was developed with the help of an AI assistant (Claude, by Anthropic), which helped write and review the code, documentation and translations. The code was tested on the devices above. The translations were only checked on a device for display, not by native speakers (see [Translating](#translating)).

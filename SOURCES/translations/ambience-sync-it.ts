@@ -38,6 +38,11 @@
         <extracomment>About page, paragraph 3</extracomment>
         <translation>Disattivando un'opzione o disinstallando, Android torna com'era prima. Per un risultato ottimale, disinstallare con AppSupport in esecuzione.</translation>
     </message>
+    <message id="ambience_sync-la-about_translate">
+        <source>Many translations were first drafted with AI. If you spot a mistake or want to add your language, you can help on the project page.</source>
+        <extracomment>About page, paragraph 4. Invites readers to fix or add translations; "AI" means artificial intelligence</extracomment>
+        <translation>Molte traduzioni sono state redatte inizialmente con l'IA. Se noti un errore o vuoi aggiungere la tua lingua, puoi contribuire dalla pagina del progetto.</translation>
+    </message>
     <message id="ambience_sync-bu-project_page">
         <source>Open project page</source>
         <extracomment>Button that opens the project web page</extracomment>

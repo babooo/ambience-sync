@@ -38,6 +38,11 @@
         <extracomment>About page, paragraph 3</extracomment>
         <translation>Désactiver une option ou désinstaller rétablit Android dans son état d'origine. Pour un résultat optimal, désinstallez pendant qu'AppSupport est en cours d'exécution.</translation>
     </message>
+    <message id="ambience_sync-la-about_translate">
+        <source>Many translations were first drafted with AI. If you spot a mistake or want to add your language, you can help on the project page.</source>
+        <extracomment>About page, paragraph 4. Invites readers to fix or add translations; "AI" means artificial intelligence</extracomment>
+        <translation>De nombreuses traductions ont d'abord été rédigées avec l'IA. Si vous repérez une erreur ou souhaitez ajouter votre langue, vous pouvez contribuer sur la page du projet.</translation>
+    </message>
     <message id="ambience_sync-bu-project_page">
         <source>Open project page</source>
         <extracomment>Button that opens the project web page</extracomment>
@@ -81,7 +86,7 @@
     <message id="ambience_sync-de-sync_color">
         <source>Use the highlight color of the current ambience as the Android system's primary color. Turn this and Monochrome off to restore the default Android colors.</source>
         <extracomment>Switch description. Primary color is Android's main accent color</extracomment>
-        <translation>Utiliser la couleur d'accent de l'ambiance actuelle comme couleur principale du système Android. Désactivez cette option et Monochrome pour rétablir les couleurs Android par défaut.</translation>
+        <translation>Utiliser la couleur d'accent de l'ambiance actuelle comme couleur principale du système Android. Désactiver cette option et Monochrome pour rétablir les couleurs Android par défaut.</translation>
     </message>
     <message id="ambience_sync-co-theme_style">
         <source>Theme style</source>

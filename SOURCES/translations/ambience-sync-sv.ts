@@ -38,6 +38,11 @@
         <extracomment>About page, paragraph 3</extracomment>
         <translation>Om du stänger av ett alternativ eller avinstallerar återställs Android till hur det var innan. Avinstallera medan AppSupport körs för bästa resultat.</translation>
     </message>
+    <message id="ambience_sync-la-about_translate">
+        <source>Many translations were first drafted with AI. If you spot a mistake or want to add your language, you can help on the project page.</source>
+        <extracomment>About page, paragraph 4. Invites readers to fix or add translations; "AI" means artificial intelligence</extracomment>
+        <translation>Många översättningar utarbetades först med AI. Om du hittar ett fel eller vill lägga till ditt språk kan du hjälpa till på projektsidan.</translation>
+    </message>
     <message id="ambience_sync-bu-project_page">
         <source>Open project page</source>
         <extracomment>Button that opens the project web page</extracomment>

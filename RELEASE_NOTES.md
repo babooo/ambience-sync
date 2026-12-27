@@ -1,1 +1,1 @@
-fixed: pure black not being applied properly after appsupport start
+Added translations (de, fi, fr, ru, sv, it, es, zh_CN)
