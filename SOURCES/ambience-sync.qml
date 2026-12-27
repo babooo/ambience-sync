@@ -6,9 +6,15 @@ Page {
     id: page
 
     readonly property var styleDescriptions: [
-        qsTr("Default style that uses a balanced color range"),
-        qsTr("More saturated and colorful version of default style"),
-        qsTr("No background tint so colors stand out")
+        //: Description of the Tonal Spot style, shown under the Theme style combo box
+        //% "Default style that uses a balanced color range"
+        qsTrId("ambience_sync-de-style_tonal"),
+        //: Description of the Vibrant style, shown under the Theme style combo box
+        //% "More saturated and colorful version of default style"
+        qsTrId("ambience_sync-de-style_vibrant"),
+        //: Description of the Rainbow style. Tint means a faint color overlay on backgrounds
+        //% "No background tint so colors stand out"
+        qsTrId("ambience_sync-de-style_rainbow")
     ]
 
     // Values are stored in dconf; the root service reads them from there.
@@ -87,14 +93,22 @@ Page {
                     spacing: Theme.paddingLarge
 
                     PageHeader {
-                        title: qsTr("About")
+                        //: Title of the About page
+                        //% "About"
+                        title: qsTrId("ambience_sync-he-about")
                     }
 
                     Repeater {
                         model: [
-                            qsTr("ambience-sync is a simple add-on that keeps Android apps in step with your Sailfish ambience. It syncs Android's colors and dark/light mode with the current ambience, and can match Android's text size to Sailfish's."),
-                            qsTr("A background service running as root waits for changes to the ambience or to the settings on this page and applies them to Android (AppSupport). A second small service starts together with AppSupport and applies your settings again, so nothing is missed while Android was off."),
-                            qsTr("Turning an option off, or uninstalling, restores Android to how it was before. For the cleanest result, uninstall while AppSupport is running.")
+                            //: About page, paragraph 1
+                            //% "ambience-sync is a simple add-on that keeps Android apps in step with your Sailfish ambience. It syncs Android's colors and dark/light mode with the current ambience, and can match Android's text size to Sailfish's."
+                            qsTrId("ambience_sync-la-about_intro"),
+                            //: About page, paragraph 2. Technical: root is the Unix superuser
+                            //% "A background service running as root waits for changes to the ambience or to the settings on this page and applies them to Android (AppSupport). A second small service starts together with AppSupport and applies your settings again, so nothing is missed while Android was off."
+                            qsTrId("ambience_sync-la-about_service"),
+                            //: About page, paragraph 3
+                            //% "Turning an option off, or uninstalling, restores Android to how it was before. For the cleanest result, uninstall while AppSupport is running."
+                            qsTrId("ambience_sync-la-about_restore")
                         ]
 
                         delegate: Label {
@@ -109,8 +123,10 @@ Page {
 
 
                     Button {
-                        anchors.horizontalCenter: parent.ter
-                        text: qsTr("Open project page")
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        //: Button that opens the project web page
+                        //% "Open project page"
+                        text: qsTrId("ambience_sync-bu-project_page")
                         onClicked: Qt.openUrlExternally("https://github.com/babooo/ambience-sync")
                     }
                 }
@@ -126,10 +142,14 @@ Page {
 
         PullDownMenu {
             MenuItem {
-                text: qsTr("Uninstall")
+                //: Pull-down menu item that uninstalls the add-on
+                //% "Uninstall"
+                text: qsTrId("ambience_sync-me-uninstall")
                 onClicked: Remorse.popupAction(
                     page,
-                    qsTr("Uninstalling Ambience Sync"),
+                    //: Remorse timer text shown with a countdown, like Uninstalling ...
+                    //% "Uninstalling Ambience Sync"
+                    qsTrId("ambience_sync-re-uninstalling"),
                     function() {
                         uninstallConf.value = true
                         pageStack.pop()
@@ -137,7 +157,9 @@ Page {
             }
 
             MenuItem {
-                text: qsTr("About")
+                //: Pull-down menu item that opens the About page
+                //% "About"
+                text: qsTrId("ambience_sync-me-about")
                 onClicked: pageStack.push(aboutComponent)
             }
         }
@@ -147,11 +169,15 @@ Page {
             width: parent.width
 
             PageHeader {
-                title: qsTr("Android theme")
+                //: Page title and name of the entry in Settings
+                //% "Android theme"
+                title: qsTrId("ambience_sync-he-title")
             }
 
             SectionHeader {
-                text: qsTr("Color scheme")
+                //: Section header for the color options
+                //% "Color scheme"
+                text: qsTrId("ambience_sync-se-color_scheme")
             }
 
             Label {
@@ -161,12 +187,18 @@ Page {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.highlightColor
-                text: qsTr("Applying colors won't work with the Android (AppSupport) version available on this device")
+                //: Warning shown when this device's Android (AppSupport) cannot apply colors
+                //% "Applying colors won't work with the Android (AppSupport) version available on this device"
+                text: qsTrId("ambience_sync-la-colors_unsupported")
             }
 
             TextSwitch {
-                text: qsTr("Sync ambience color")
-                description: qsTr("Use the highlight color of the current ambience as the Android system's primary color. Turn this and Monochrome off to restore the default Android colors.")
+                //: Switch label
+                //% "Sync ambience color"
+                text: qsTrId("ambience_sync-ts-sync_color")
+                //: Switch description. Primary color is Android's main accent color
+                //% "Use the highlight color of the current ambience as the Android system's primary color. Turn this and Monochrome off to restore the default Android colors."
+                description: qsTrId("ambience_sync-de-sync_color")
                 automaticCheck: false
                 // faded out and locked while Monochrome is on, or when colors can't
                 // work here (it can still be switched off)
@@ -177,24 +209,36 @@ Page {
 
             ComboBox {
                 width: parent.width
-                label: qsTr("Theme style")
+                //: Combo box label for the color style choice
+                //% "Theme style"
+                label: qsTrId("ambience_sync-co-theme_style")
                 description: page.styleDescriptions[Math.max(currentIndex, 0)]
                 enabled: enabledConf.value && page.colorsSupported
                 // an old stored index (fallback)
                 currentIndex: styleConf.value < 3 ? styleConf.value : 0
                 
                 menu: ContextMenu {
-                    MenuItem { text: qsTr("Tonal Spot") }
-                    MenuItem { text: qsTr("Vibrant") }
-                    MenuItem { text: qsTr("Rainbow") }
+                    //: Menu item. Name of an Android (Material You) color style
+                    //% "Tonal Spot"
+                    MenuItem { text: qsTrId("ambience_sync-me-style_tonal") }
+                    //: Menu item. Name of an Android (Material You) color style
+                    //% "Vibrant"
+                    MenuItem { text: qsTrId("ambience_sync-me-style_vibrant") }
+                    //: Menu item. Name of an Android (Material You) color style
+                    //% "Rainbow"
+                    MenuItem { text: qsTrId("ambience_sync-me-style_rainbow") }
                 }
 
                 onCurrentIndexChanged: styleConf.value = currentIndex
             }
 
             TextSwitch {
-                text: qsTr("Monochrome")
-                description: qsTr("Give Android a grayscale palette without any color. This can't be combined with Sync ambience color.")
+                //: Switch label. Grayscale palette
+                //% "Monochrome"
+                text: qsTrId("ambience_sync-ts-monochrome")
+                //: Switch description. Must match the wording of Sync ambience color
+                //% "Give Android a grayscale palette without any color. This can't be combined with Sync ambience color."
+                description: qsTrId("ambience_sync-de-monochrome")
                 automaticCheck: false
                 // faded out and locked while Sync ambience color is on, or when
                 // colors can't work here (it can still be switched off)
@@ -204,12 +248,18 @@ Page {
             }
 
             SectionHeader {
-                text: qsTr("Dark/light")
+                //: Section header for the dark and light theme option
+                //% "Dark/light"
+                text: qsTrId("ambience_sync-se-dark_light")
             }
 
             TextSwitch {
-                text: qsTr("Follow ambience style (Dark/Light)")
-                description: qsTr("Switch Android between its dark and light theme to match the Style of the current ambience.")
+                //: Switch label. Style means the Dark or Light style of the ambience
+                //% "Follow ambience style (Dark/Light)"
+                text: qsTrId("ambience_sync-ts-follow_style")
+                //: Switch description
+                //% "Switch Android between its dark and light theme to match the Style of the current ambience"
+                description: qsTrId("ambience_sync-de-follow_style")
                 automaticCheck: false
                 checked: followConf.value
                 onClicked: followConf.value = !followConf.value
@@ -218,7 +268,9 @@ Page {
               Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
-                text: qsTr("AMOLED")
+                //: Small caption above the pure black option. AMOLED is a screen type
+                //% "AMOLED"
+                text: qsTrId("ambience_sync-la-amoled")
                 color: Theme.secondaryHighlightColor
                 font.pixelSize: Theme.fontSizeExtraSmall
                 horizontalAlignment: Text.AlignHCenter
@@ -233,12 +285,18 @@ Page {
                 font.pixelSize: Theme.fontSizeExtraSmall
                 horizontalAlignment: Text.AlignHCenter
                 color: Theme.secondaryHighlightColor
-                text: qsTr("Pure black won't work with the Android (AppSupport) version available on this device")
+                //: Warning shown when this device's Android (AppSupport) cannot apply pure black
+                //% "Pure black won't work with the Android (AppSupport) version available on this device"
+                text: qsTrId("ambience_sync-la-black_unsupported")
             }
 
             TextSwitch {
-                text: qsTr("Pure black")
-                description: qsTr("Use pure black instead of gray for backgrounds in Android's dark theme. Background tint of selected Theme style won't apply, however its color will.")
+                //: Switch label. True black instead of dark gray
+                //% "Pure black"
+                text: qsTrId("ambience_sync-ts-pure_black")
+                //: Switch description. Theme style must match the Theme style label
+                //% "Use pure black instead of gray for backgrounds in Android's dark theme. Background tint of selected Theme style won't apply, however its color will."
+                description: qsTrId("ambience_sync-de-pure_black")
                 automaticCheck: false
                 // faded out and locked when colors can't work here, since pure black
                 // needs the same overlay service (it can still be switched off)
@@ -261,8 +319,12 @@ Page {
                 TextSwitch {
                     id: blackAllSwitch
                     width: parent.width
-                    text: qsTr("Black cards and surfaces")
-                    description: qsTr("Also make cards, sections and other raised surfaces pure black, so everything blends into the background. They can be hard to tell apart then.")
+                    //: Switch label, only shown while Pure black is on
+                    //% "Black cards and surfaces"
+                    text: qsTrId("ambience_sync-ts-black_surfaces")
+                    //: Switch description
+                    //% "Also make cards, sections and other raised surfaces pure black, so everything blends into the background. They can be hard to tell apart then."
+                    description: qsTrId("ambience_sync-de-black_surfaces")
                     automaticCheck: false
                     enabled: page.colorsSupported || pureBlackAllConf.value
                     checked: pureBlackAllConf.value
@@ -271,12 +333,18 @@ Page {
             }
 
             SectionHeader {
-                text: qsTr("Text size")
+                //: Section header for the text size option
+                //% "Text size"
+                text: qsTrId("ambience_sync-se-text_size")
             }
 
             TextSwitch {
-                text: qsTr("Match text size")
-                description: qsTr("Set Android's font size to match the text size chosen in Sailfish Display settings.")
+                //: Switch label
+                //% "Match text size"
+                text: qsTrId("ambience_sync-ts-match_text")
+                //: Switch description. Display settings is the Sailfish settings page
+                //% "Set Android's font size to match the text size chosen in Sailfish Display settings"
+                description: qsTrId("ambience_sync-de-match_text")
                 automaticCheck: false
                 checked: textConf.value
                 onClicked: textConf.value = !textConf.value

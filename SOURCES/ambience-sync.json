@@ -1,8 +1,10 @@
 {
+    "translation_catalog": "ambience-sync",
     "entries": [
         {
             "path": "system_settings/look_and_feel/ambience_sync",
             "title": "Android theme",
+            "translation_id": "ambience_sync-he-title",
             "type": "page",
             "icon": "image://theme/icon-m-ambience-sync",
             "order": 100,

@@ -22,6 +22,17 @@ changes, and again whenever AppSupport starts.
 %setup -q -c -n %{name}-%{version}
 
 %build
+# Compile the translations unless the tarball already has them (the GitHub build does).
+if [ -d translations ] && ! ls translations/*.qm >/dev/null 2>&1; then
+    LR=$(command -v lrelease || command -v lrelease-qt5 || echo /usr/lib/qt5/bin/lrelease)
+    if [ ! -x "$LR" ]; then
+        echo "lrelease (Qt Linguist) is needed to build the translations" >&2
+        exit 1
+    fi
+    for ts in translations/*.ts; do
+        "$LR" -idbased -silent "$ts" -qm "${ts%%.ts}.qm"
+    done
+fi
 
 %install
 rm -rf %{buildroot}
@@ -42,6 +53,10 @@ for scale in z1.0 z1.25 z1.5 z1.5-large z1.75 z2.0 z2.5; do
         install -m 0644 icons/$scale/icon-m-ambience-sync.png %{buildroot}/usr/share/themes/sailfish-default/silica/$scale/$sub/icon-m-ambience-sync.png
     done
 done
+install -d %{buildroot}/usr/share/translations
+for qm in translations/*.qm; do
+    install -m 0644 "$qm" %{buildroot}/usr/share/translations/$(basename "$qm")
+done
 install -d %{buildroot}/usr/share/applications
 install -m 0644 ambience-sync.desktop %{buildroot}/usr/share/applications/ambience-sync.desktop
     for size in 86x86 108x108 128x128 172x172 256x256; do
@@ -61,6 +76,7 @@ done
 %dir /usr/share/jolla-settings/pages/
 /usr/share/jolla-settings/pages/ambience-sync/ambience-sync.qml
 /usr/share/themes/sailfish-default/silica/z*/icons*/icon-m-ambience-sync.png
+/usr/share/translations/ambience-sync*.qm
 /usr/share/applications/ambience-sync.desktop
 /usr/share/icons/hicolor/*/apps/ambience-sync.png
 

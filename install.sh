@@ -16,14 +16,15 @@ if [ "$1" = "--uninstall" ]; then
     systemctl disable --now ambience-sync.service || :
     /usr/libexec/ambience-sync/apply.sh --reset || :
     rm -rf /usr/libexec/ambience-sync
-    rm -f /etc/systemd/system/ambience-sync.
+    rm -f /etc/systemd/system/ambience-sync.service
     rm -f /etc/systemd/system/ambience-sync-android.service
     rm -f /usr/share/jolla-settings/entries/ambience-sync.json
     rm -rf /usr/share/jolla-settings/pages/ambience-sync
     rm -f /usr/share/themes/sailfish-default/silica/z*/icons*/icon-m-ambience-sync.png
+    rm -f /usr/share/translations/ambience-sync.qm /usr/share/translations/ambience-sync-*.qm
     rm -f /usr/share/applications/ambience-sync.desktop
     rm -f /usr/share/icons/hicolor/*/apps/ambience-sync.png
-    rm -rf /var/lib/bience-sync
+    rm -rf /var/lib/ambience-sync
     systemctl daemon-reload
     exit 0
 fi
@@ -49,6 +50,22 @@ install -d /usr/share/jolla-settings/entries
 install -m 0644 ambience-sync.json /usr/share/jolla-settings/entries/ambience-sync.json
 install -d /usr/share/jolla-settings/pages/ambience-sync
 install -m 0644 ambience-sync.qml /usr/share/jolla-settings/pages/ambience-sync/ambience-sync.qml
+# Translations are compiled from the .ts files, unless they were already built.
+if ! ls translations/*.qm >/dev/null 2>&1; then
+    LR=$(command -v lrelease || command -v lrelease-qt5 || echo /usr/lib/qt5/bin/lrelease)
+    if [ ! -x "$LR" ]; then
+        echo "lrelease (Qt Linguist) is needed to build the translations." >&2
+        echo "Install it, or use the RPM from the Releases page instead." >&2
+        exit 1
+    fi
+    for ts in translations/*.ts; do
+        "$LR" -idbased -silent "$ts" -qm "${ts%.ts}.qm"
+    done
+fi
+install -d /usr/share/translations
+for qm in translations/*.qm; do
+    [ -f "$qm" ] && install -m 0644 "$qm" "/usr/share/translations/$(basename "$qm")"
+done
 install -d /usr/share/applications
 install -m 0644 ambience-sync.desktop /usr/share/applications/ambience-sync.desktop
    for size in 86x86 108x108 128x128 172x172 256x256; do
