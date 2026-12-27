@@ -3,6 +3,7 @@ name: Release
 on:
   push:
     tags: ['v*']
+    branches: ['test/**']   # test builds: RPM is attached to the run, nothing is released
 
 permissions:
   contents: write        # create the release
@@ -15,8 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install rpm tools
-        run: sudo apt-get update && sudo apt-get install -y rpm
+      - name: Install rpm and Qt linguist tools
+        run: sudo apt-get update && sudo apt-get install -y rpm qttools5-dev-tools
+
+      - name: Compile translations
+        run: ./build-translations.sh
 
       - name: Build noarch RPM
         run: |
@@ -29,12 +33,20 @@ jobs:
           mkdir dist
           cp ~/rpmbuild/RPMS/noarch/*.rpm dist/
 
+      - name: Keep the RPM as a downloadable file
+        uses: actions/upload-artifact@v4
+        with:
+          name: ambience-sync-rpm
+          path: dist/*.rpm
+
       - name: Attest build provenance
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: 'dist/*.rpm'
 
       - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*.rpm

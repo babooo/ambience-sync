@@ -1,0 +1,28 @@
+name: Check translations
+
+on:
+  pull_request:
+    paths:
+      - 'SOURCES/translations/**'
+      - 'SOURCES/ambience-sync.qml'
+      - 'build-translations.sh'
+      - 'check-translations.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt linguist tools
+        run: sudo apt-get update && sudo apt-get install -y qttools5-dev-tools
+
+      - name: Check strings match the QML and the English master
+        run: python3 check-translations.py
+
+      - name: Compile translations
+        run: ./build-translations.sh

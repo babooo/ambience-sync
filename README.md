@@ -72,12 +72,15 @@ Run as root from the project folder:
 devel-su ./install.sh
 ```
 
+The translations are compiled during the install, which needs Qt's `lrelease` (Qt Linguist). If it isn't installed, the script says so and stops; use the RPM instead.
+
 ### Building the RPM yourself
 
-The spec expects a source tarball in `~/rpmbuild/SOURCES`.<br><br>From the project folder:
+The spec expects a source tarball in `~/rpmbuild/SOURCES`.<br><br>From the project folder (the tarball holds the contents of `SOURCES/`, and the translations are compiled during the build, which needs Qt's `lrelease`):
 
 ```sh
-tar czf ~/rpmbuild/SOURCES/ambience-sync-1.1.0.tar.gz *
+cp ambience-sync.spec ~/rpmbuild/SPECS/
+tar czf ~/rpmbuild/SOURCES/ambience-sync-1.1.0.tar.gz -C SOURCES .
 rpmbuild -bb ~/rpmbuild/SPECS/ambience-sync.spec
 ```
 
@@ -126,6 +129,15 @@ On devices where this happens, the script(s) detects it (Android's overlay list 
 
 Only these two devices have been tested. Other Android 13 builds may work, so reports are welcome.
 
+## Translating
+
+The page's text is translated through Qt `.ts` files in `SOURCES/translations/`. `ambience-sync.ts` holds the English strings; each language has its own `ambience-sync-<lang>.ts` (for example `ambience-sync-de.ts`). Each string has a short note explaining where it appears.
+
+To fix or improve a translation, edit the `<translation>` text of that string in the language's `.ts` file and open a pull request. To add a language, copy `ambience-sync.ts` to `ambience-sync-<lang>.ts`, set `language="<lang>"` on the `<TS>` line and translate the `<translation>` entries (keep `<source>` and `id` unchanged). Pull requests are checked automatically. The compiled `.qm` files are built by the release workflow, so there is nothing to compile or commit.
+
+Many translations here were first drafted with AI and reviewed by other AI passes, not by native speakers, so corrections are very welcome.
+
 ## Notes
-- Built & tested on JP2 *v5.2.0.18/20/22*.
-- Also tested on XA2 **v5.1.0.11*, v5.2.0.22*. 
+
+- Tested on Jolla Phone 2026 and Xperia XA2 (5.2).
+- AI involvement: this project was developed with the help of an AI assistant (Claude, by Anthropic), which helped write and review the code, documentation and translations. The code was tested on the devices above. The translations were only checked on a device for display, not by native speakers (see [Translating](#translating)).
